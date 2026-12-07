@@ -16,13 +16,14 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Create `module-1/.env` and add your key:
+Create `module-1/.env` and add your OpenAI key. Add a LangSmith key if you want to log the annotated tests to LangSmith:
 
 ```env
 OPENAI_API_KEY=your_api_key_here
+LANGSMITH_API_KEY=your_langsmith_key_here
 ```
 
-Keep `.env` private; do not commit your API key.
+`LANGSMITH_API_KEY` is optional. Keep `.env` private; do not commit API keys.
 
 ## Run
 
@@ -39,6 +40,18 @@ python module-1/user_prompt.py
 - `module-1/wikipedia_tool.py` — Wikipedia search tool.
 - `module-1/user_prompt.py` — sample prompts and entry point.
 - `module-1/llm.py` — OpenAI model and API key configuration.
+- `module-1/test/` — calculation, Wikipedia, and agent tests.
+
+## Tests
+
+From the project root:
+
+```powershell
+cd module-1
+python -m pytest -vv test
+```
+
+The agent tests call the configured OpenAI model and may incur API charges. LangSmith logging is optional.
 
 ## Progress
 

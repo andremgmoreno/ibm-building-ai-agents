@@ -12,7 +12,7 @@ USER_PROMPTS = [
 def main() -> None:
     for index, prompt in enumerate(USER_PROMPTS, start=1):
         response = add_agent.invoke({"messages": [("human", prompt)]})
-        answer = response["messages"][-1].content
+        answer = response["messages"][-1].text
         print(f"Test {index}: {prompt}")
         print(answer)
         print()
