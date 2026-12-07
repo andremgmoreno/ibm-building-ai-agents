@@ -25,7 +25,7 @@ LANGSMITH_TRACING=true
 LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com
 ```
 
-The LangSmith settings are optional and enable tracing through its EU endpoint. Keep `.env` private; do not commit API keys.
+LangSmith tracing is optional. The endpoint shown is for EU workspaces; use the endpoint for your LangSmith workspace region (US default: `https://api.smith.langchain.com`). Keep `.env` private; do not commit API keys.
 
 ## Run
 
