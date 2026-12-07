@@ -43,3 +43,4 @@ python module-1/user_prompt.py
 ## Progress
 
 Current: Module 1 — math and Wikipedia tools. More modules will be added as I continue the training.
+
