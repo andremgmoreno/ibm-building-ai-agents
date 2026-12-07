@@ -21,9 +21,11 @@ Create `module-1/.env` and add your OpenAI key. Add a LangSmith key if you want 
 ```env
 OPENAI_API_KEY=your_api_key_here
 LANGSMITH_API_KEY=your_langsmith_key_here
+LANGSMITH_TRACING=true
+LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com
 ```
 
-`LANGSMITH_API_KEY` is optional. Keep `.env` private; do not commit API keys.
+The LangSmith settings are optional and enable tracing through its EU endpoint. Keep `.env` private; do not commit API keys.
 
 ## Run
 
