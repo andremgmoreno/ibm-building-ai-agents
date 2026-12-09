@@ -8,4 +8,6 @@ requests
 wikipedia
 pytest
 langsmith
+youtube-transcript-api
+yt-dlp
 

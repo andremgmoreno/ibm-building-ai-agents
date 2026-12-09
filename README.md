@@ -1,71 +1,84 @@
 # IBM Building AI Agents
 
-Projeto de estudos baseado no curso da IBM **Building AI Agents**. Cada módulo apresenta novos conceitos e demonstra como construir agentes com LangChain.
+This study project documents my progress through IBM's **Building AI Agents** course. Each module introduces new concepts and demonstrates how to build agents with LangChain.
 
-## Conteúdo
+## Contents
 
-- [Módulo 1: agente de matemática e Wikipédia](#módulo-1-agente-de-matemática-e-wikipédia)
-- [Módulo 2: ciência de dados com LLM](#módulo-2-ciência-de-dados-com-llm)
-- [Módulo 3: agente interativo com tool calling](#módulo-3-agente-interativo-com-tool-calling)
-- [Pré-requisitos](#pré-requisitos)
-- [Configuração](#configuração)
-- [Como executar](#como-executar)
-- [Testes](#testes)
-- [Estrutura do projeto](#estrutura-do-projeto)
+- [Module 1: Math and Wikipedia Agent](#module-1-math-and-wikipedia-agent)
+- [Module 2: LLM-Powered Data Science](#module-2-llm-powered-data-science)
+- [Module 3: Interactive Tool-Calling Agent](#module-3-interactive-tool-calling-agent)
+- [Module 4: YouTube Tool-Calling Agent](#module-4-youtube-tool-calling-agent)
+- [Prerequisites](#prerequisites)
+- [Setup](#setup)
+- [Run](#run)
+- [Tests](#tests)
+- [Project Structure](#project-structure)
 
-## Módulo 1: agente de matemática e Wikipédia
+## Module 1: Math and Wikipedia Agent
 
-Um agente LangChain capaz de buscar informações na Wikipédia e realizar operações aritméticas com ferramentas dedicadas:
+A LangChain agent that can search Wikipedia and perform arithmetic using dedicated tools:
 
-- soma;
-- multiplicação;
-- subtração;
-- divisão;
-- busca na Wikipédia.
+- addition;
+- multiplication;
+- subtraction;
+- division;
+- Wikipedia search.
 
-O script de exemplo faz quatro consultas sobre a população de países e combina a informação encontrada com cálculos aritméticos.
+The example script asks four questions about country populations and combines the retrieved information with arithmetic calculations.
 
-## Módulo 2: ciência de dados com LLM
+## Module 2: LLM-Powered Data Science
 
-O **DataWizard** é um assistente interativo que analisa arquivos CSV locais. Ele pode:
+**DataWizard** is an interactive assistant for analyzing local CSV files. It can:
 
-- descobrir os CSV disponíveis;
-- carregar e armazenar DataFrames em cache;
-- mostrar dimensões, colunas e tipos de dados;
-- executar `head`, `tail`, `describe` e `info`;
-- treinar um modelo `RandomForestClassifier`;
-- treinar um modelo `RandomForestRegressor`.
+- discover available CSV files;
+- load and cache DataFrames;
+- show dimensions, columns, and data types;
+- run `head`, `tail`, `describe`, and `info`;
+- train a `RandomForestClassifier`;
+- train a `RandomForestRegressor`.
 
-Os datasets de exemplo estão em `module-2/`:
+The example datasets are in `module-2/`:
 
 - `classification-dataset.csv`;
 - `regression-dataset.csv`.
 
-O modelo de classificação retorna acurácia. O modelo de regressão retorna R² e erro quadrático médio.
+The classification model returns accuracy. The regression model returns R² and mean squared error.
 
-## Módulo 3: agente interativo com tool calling
+## Module 3: Interactive Tool-Calling Agent
 
-O Módulo 3 implementa um agente que decide quando chamar ferramentas, envia os argumentos definidos pelo modelo e usa o histórico da conversa para gerar a resposta final.
+Module 3 implements an agent that decides when to call tools, passes the model-provided arguments, and uses the conversation history to generate a final response.
 
-As ferramentas disponíveis são:
+Available tools:
 
-- `add`: soma dois inteiros;
-- `subtract`: subtrai dois inteiros;
-- `multiply`: multiplica dois inteiros;
-- `calculate_tip`: calcula o valor da gorjeta.
+- `add`: adds two integers;
+- `subtract`: subtracts two integers;
+- `multiply`: multiplies two integers;
+- `calculate_tip`: calculates a tip amount.
 
-O agente pode processar várias chamadas de ferramenta em uma única execução e mantém o contexto com `HumanMessage`, `AIMessage` e `ToolMessage`.
+The agent can process multiple tool calls in a single run and maintains context with `HumanMessage`, `AIMessage`, and `ToolMessage`.
 
-## Pré-requisitos
+## Module 4: YouTube Tool-Calling Agent
 
-- Python 3.10 ou superior;
-- uma chave da API da OpenAI;
-- acesso ao modelo configurado em `module-1/llm.py` e `module-2/llm.py`;
-- conexão com a internet para os módulos que usam a API da OpenAI ou a Wikipédia.
+This module provides an interactive agent that uses tools to search and analyze YouTube videos. It can:
 
-O uso da API da OpenAI pode gerar cobranças separadas.
+- extract a video ID from common YouTube URLs;
+- search for videos by text;
+- fetch transcripts in a selected language;
+- retrieve metadata and thumbnails;
+- list trending videos by region.
 
-## Configuração
+The agent supports multi-step tool calls. Access to YouTube data depends on service availability and restrictions on individual videos.
+
+## Prerequisites
+
+- Python 3.10 or later;
+- an OpenAI API key;
+- access to the model configured in `module-1/llm.py`, `module-2/llm.py`, and `module-4/llm.py`;
+- an internet connection for modules that use the OpenAI API, Wikipedia, or YouTube data.
+
+OpenAI API usage may incur separate charges.
+
+## Setup
 
 ```powershell
 python -m venv .venv
@@ -73,13 +86,13 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Crie um arquivo `.env` na raiz do projeto e informe a chave da OpenAI:
+Create a `.env` file in the project root and add your OpenAI API key:
 
 ```env
 OPENAI_API_KEY=your_api_key_here
 ```
 
-Para registrar os testes no LangSmith, adicione também:
+To log tests to LangSmith, also add:
 
 ```env
 LANGSMITH_API_KEY=your_langsmith_key_here
@@ -87,121 +100,145 @@ LANGSMITH_TRACING=true
 LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com
 ```
 
-O tracing do LangSmith é opcional. O endpoint acima é para workspaces na região da Europa; para a região dos EUA, use `https://api.smith.langchain.com`. Também são aceitos arquivos `.env` dentro dos diretórios dos módulos como fallback.
+LangSmith tracing is optional. The endpoint above is for EU workspaces; for US workspaces, use `https://api.smith.langchain.com`. Module-specific `.env` files are also supported as fallbacks.
 
-Não confirme o arquivo `.env` no Git nem publique suas chaves.
+Keep `.env` private and never commit API keys.
 
-## Como executar
+## Run
 
-### Módulo 1
+Run each command from the project root.
 
-Na raiz do projeto:
+### Module 1
 
 ```powershell
 python module-1/user_prompt.py
 ```
 
-### Módulo 2
-
-Na raiz do projeto:
+### Module 2
 
 ```powershell
 python module-2/user_prompt.py
 ```
 
-Exemplos de perguntas:
+Example prompts:
 
 ```text
-Liste os datasets disponíveis.
-Resuma o classification-dataset.csv.
-Mostre as primeiras linhas do regression-dataset.csv.
-Avalie o classification-dataset.csv usando a coluna target.
-Avalie o regression-dataset.csv usando a coluna target.
+List the available datasets.
+Summarize classification-dataset.csv.
+Show the first rows of regression-dataset.csv.
+Evaluate classification-dataset.csv using the target column.
+Evaluate regression-dataset.csv using the target column.
 ```
 
-Digite `exit` ou `quit` para encerrar o DataWizard.
+Type `exit` or `quit` to stop DataWizard.
 
-### Módulo 3
-
-Na raiz do projeto:
+### Module 3
 
 ```powershell
-python modulo-3/user_prompt.py
+python module-3/user_prompt.py
 ```
 
-Exemplos de perguntas:
+Example prompts:
 
 ```text
-Quanto é 3 mais 2?
-Quanto é 10 menos 3?
-Multiplique 6 por 7.
-Quanto devo dar de gorjeta em uma conta de R$ 120 com 15%?
+What is 3 plus 2?
+What is 10 minus 3?
+Multiply 6 by 7.
+How much should I tip on a $120 bill at 15%?
 ```
 
-## Testes
+### Module 4
 
-### Módulo 1
+```powershell
+python module-4/user_prompt.py
+```
+
+Example prompts:
+
+```text
+Summarize this video in English: https://www.youtube.com/watch?v=T-D1OfcDW1M
+Search for videos about generative AI.
+Show the top three trending videos in the United States with metadata and thumbnails.
+```
+
+## Tests
+
+### Module 1
 
 ```powershell
 cd module-1
 python -m pytest -vv test
 ```
 
-Os testes do agente chamam o modelo configurado da OpenAI e podem gerar custos de API. Os testes das ferramentas incluem mocks para a Wikipédia.
+The agent tests call the configured OpenAI model and may incur API charges. The tool tests use mocks for Wikipedia.
 
-### Módulo 2
+### Module 2
 
-Os testes do Módulo 2 usam os datasets locais e não exigem chave da API:
+The Module 2 tests use local datasets and do not require an API key:
 
 ```powershell
 python -m pytest -vv module-2/test
 ```
 
-### Módulo 3
+### Module 3
 
-Os testes das ferramentas e do fluxo de tool calling não exigem chave da API:
+The tool and tool-calling tests do not require an API key:
 
 ```powershell
-python -m pytest -vv modulo-3/test
+python -m pytest -vv module-3/test
 ```
 
-Execute toda a suíte de testes a partir da raiz:
+### Module 4
+
+The Module 4 tests validate the tools and agent flow without making real YouTube or OpenAI calls:
+
+```powershell
+python -m pytest -vv module-4/test
+```
+
+Run the full test suite from the project root:
 
 ```powershell
 python -m pytest -vv
 ```
 
-## Estrutura do projeto
+## Project Structure
 
 ```text
 .
 ├── module-1/
-│   ├── agent.py                 # cria o agente e registra as ferramentas
-│   ├── calculation_tools.py     # operações aritméticas
-│   ├── wikipedia_tool.py        # busca na Wikipédia
-│   ├── llm.py                   # configuração do modelo
-│   ├── user_prompt.py           # exemplos e ponto de entrada
-│   └── test/                    # testes das ferramentas e do agente
-└── module-2/
-    ├── agent.py                 # cria o DataWizard
-    ├── data_tools.py            # descoberta e análise de CSV
-    ├── llm.py                   # configuração do modelo
-    ├── user_prompt.py           # interface interativa
-    ├── classification-dataset.csv
-    ├── regression-dataset.csv
-    └── test/                    # testes offline de dados e modelos
-├── modulo-3/
-    ├── agent.py                 # agente com tool calling manual
-    ├── llm.py                   # configuração do modelo
-    ├── tools.py                 # ferramentas aritméticas e de gorjeta
-    ├── user_prompt.py           # interface interativa
-    └── test/                    # testes offline das ferramentas e do agente
+│   ├── agent.py                 # creates the agent and registers its tools
+│   ├── calculation_tools.py     # arithmetic tools
+│   ├── wikipedia_tool.py        # Wikipedia search
+│   ├── llm.py                   # model configuration
+│   ├── user_prompt.py           # example prompts and entry point
+│   └── test/                    # agent and tool tests
+├── module-2/
+│   ├── agent.py                 # creates DataWizard
+│   ├── data_tools.py            # CSV discovery and analysis
+│   ├── llm.py                   # model configuration
+│   ├── user_prompt.py           # interactive interface
+│   ├── classification-dataset.csv
+│   ├── regression-dataset.csv
+│   └── test/                    # offline data and model tests
+├── module-3/
+│   ├── agent.py                 # manual tool-calling agent
+│   ├── llm.py                   # model configuration
+│   ├── tools.py                 # arithmetic and tip tools
+│   ├── user_prompt.py           # interactive interface
+│   └── test/                    # offline agent and tool tests
+└── module-4/
+    ├── agent.py                 # agent with iterative tool calls
+    ├── llm.py                   # model configuration
+    ├── youtube_tools.py         # YouTube search and video tools
+    ├── user_prompt.py           # interactive interface
+    └── test/                    # offline agent and tool tests
 ```
 
-## Progresso
+## Progress
 
-- [x] Módulo 1 — agente de matemática e Wikipédia;
-- [x] Módulo 2 — análise de CSV e avaliação de modelos;
-- [x] Módulo 3 — agente interativo com tool calling;
-- [ ] Próximos módulos do curso.
-
+- [x] Module 1 — math and Wikipedia agent;
+- [x] Module 2 — CSV analysis and model evaluation;
+- [x] Module 3 — interactive tool-calling agent;
+- [x] Module 4 — YouTube tool-calling agent;
+- [ ] Upcoming course modules.

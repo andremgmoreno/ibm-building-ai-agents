@@ -14,7 +14,7 @@ def create_llm() -> ChatOpenAI:
     if not api_key:
         raise RuntimeError(
             "OPENAI_API_KEY is missing from the environment, project .env, "
-            "and modulo-3/.env."
+            "and module-3/.env."
         )
 
     return ChatOpenAI(model="gpt-6-luna", api_key=api_key)
